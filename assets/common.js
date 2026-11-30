@@ -13,7 +13,7 @@ window.CS = {
   // Fields every L1/L2 request should answer (mirrors "What to include in your request" on access.html)
   requestFields: function (withScope) {
     var site = (window.CS_CONFIG || {}).siteUrl || "";
-    return "Access level (L1 / L2):\nName:\nInstitution:\nPosition:\nAdvisor / PI name and email (students):\n" +
+    return "Access level (L1 / L2):\nName:\nInstitution:\nPosition:\nAdvisor / PI name and email (required for students):\n" +
       "Research project and how the data will be used (2–3 sentences):\n" +
       (withScope === false ? "" : "Scope (a CVE list, or one topic: language / CWE / year / product) and about how many CVEs:\n") +
       "Content needed (metadata / CVE–PoC links / 8 key aspects / PoC content):\nPeople who will use the data:\n" +
