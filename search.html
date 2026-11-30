@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202611270044">
+  <link rel="stylesheet" href="assets/style.css?v=202611302058">
   <script>try { var t = localStorage.getItem("cs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -21,10 +21,11 @@
       <li><a href="index.html#pipeline">Methodology</a></li>
       <li><a href="index.html#publications">Publications</a></li>
       <li><a href="search.html" aria-current="page">Search</a></li>
+      <li><a href="access.html">Data access</a></li>
     </ul>
     <span class="spacer"></span>
     <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>◐</button>
-    <a class="btn primary" href="index.html#access">Request data</a>
+    <a class="btn primary" href="access.html#request">Request data</a>
   </div>
 </nav>
 
@@ -133,14 +134,14 @@
 <footer>
   <div class="wrap">
     <div>© CyberSploit. For research and defensive use.</div>
-    <div><a href="index.html#publications">Publications</a> · <a href="index.html#access">Contact</a></div>
+    <div><a href="index.html#publications">Publications</a> · <a href="access.html">Data access</a> · <a href="access.html#cite">Cite</a> · <a href="index.html#access">Contact</a></div>
   </div>
 </footer>
 
-<script src="assets/config.js?v=202611270044"></script>
-<script src="assets/common.js?v=202611270044"></script>
-<script>window.CS_BUILD = "202611270044";</script>
-<script src="data/meta.js?v=202611270044"></script>
+<script src="assets/config.js?v=202611302058"></script>
+<script src="assets/common.js?v=202611302058"></script>
+<script>window.CS_BUILD = "202611302058";</script>
+<script src="data/meta.js?v=202611302058"></script>
 <script>
 (function () {
   var M = window.CS_META, PAGE = 30, $ = function (id) { return document.getElementById(id); };
@@ -180,7 +181,7 @@
   function chunkDone() {
     loaded++;
     $("load").textContent = loaded < M.chunks.length ? "Loading index " + loaded + "/" + M.chunks.length + "… " : "";
-    if (loaded === M.chunks.length) { ALL.sort(function (a, b) { return b.k - a.k || b.y - a.y; }); CVEMAP = null; run(); if (!$("bk-panel").hidden) drawList(); }
+    if (loaded === M.chunks.length) { ALL.sort(function (a, b) { return b.k - a.k || b.y - a.y; }); CVEMAP = null; IDMAP = null; run(); drawBasket(); }
     else if (loaded % 4 === 0) run();
   }
   M.chunks.forEach(function (s) { var e = document.createElement("script"); e.src = "data/" + s.file + "?v=" + (window.CS_BUILD || ""); e.async = true; e.onerror = chunkDone; document.body.appendChild(e); });
@@ -388,10 +389,10 @@
       }
     }
     var inB = BASKET.indexOf(r.id) >= 0;
-    var mail = CS.mailto("CyberSploit data request: CS-" + r.id, "Record: CS-" + r.id + (r.c ? "\nCVE: " + r.c : "") + "\nName:\nAffiliation:\nIntended use:\n\nI agree to use the data for research and defensive purposes only and not to redistribute it.");
+    var mail = CS.mailto("CyberSploit data request: CS-" + r.id, "Record: CS-" + r.id + (r.c ? "\nCVE: " + r.c : "") + "\n\n" + CS.requestFields(false));
     el.innerHTML = '<div class="det-grid">' + col1 + col2 + col3 + "</div>" + sib +
       '<div class="det-act"><button type="button" class="btn sm" id="bk-add">' + (inB ? "✓ In request list" : "+ Add to request list") + '</button><a class="btn sm primary" href="' + mail +
-      '">Request this record →</a><span class="fine">Full PoC code, steps and attachments are shared with researchers on request.</span></div>';
+      '">Request this record →</a><span class="fine">Full PoC code, steps and attachments are shared with researchers on request — see the <a href="access.html#levels">access levels</a>.</span></div>';
     $("bk-add").onclick = function () { toggleBasket(r.id); this.textContent = BASKET.indexOf(r.id) >= 0 ? "✓ In request list" : "+ Add to request list"; };
     el.querySelectorAll(".tocve").forEach(function (a) { a.onclick = function (e) { e.preventDefault(); clearForm(); $("a_cve").value = a.dataset.c; run(); scrollTo(0, $("meta").offsetTop - 80); }; });
   }
@@ -403,9 +404,10 @@
     var n = BASKET.length;
     $("basket").hidden = !n; $("bk-n").textContent = n; $("bk-unit").textContent = n === 1 ? "record" : "records";
     if (!n) showList(false);
+    var s = basketStats();
     $("bk-send").href = CS.mailto("CyberSploit data request (" + fmt(n) + " record" + (n === 1 ? "" : "s") + ")",
       (n > INLINE ? "Records: " + fmt(n) + " (see the attached list " + listName() + ")" : "Records:\n" + BASKET.map(function (x) { return "CS-" + x; }).join("\n")) +
-      "\n\nName:\nAffiliation:\nIntended use:\n\nI agree to use the data for research and defensive purposes only and not to redistribute it.");
+      (s && (s.cves || s.nocve) ? "\nCovers: " + statsText(s) : "") + "\n\n" + CS.requestFields(false));
     if (!$("bk-panel").hidden) drawList();
     drawAddAll();
   }
@@ -413,6 +415,25 @@
   // 清单上限 CAP（防止宽条件一下加入十几万条）；超过 INLINE 条时邮件正文不列编号，改为下载 CSV 附件
   var CAP = 10000, INLINE = 50, aaTimer;
   function listName() { return "cybersploit_request_" + BASKET.length + "_records.csv"; }
+  // 申请清单覆盖多少个 CVE（访问级别按 CVE 数划分：L1 ≤100，L2 101–2,000，L3 >2,000；见 access.html）
+  var IDMAP = null;
+  function basketStats() {
+    if (loaded < M.chunks.length) return null;
+    if (!IDMAP) { IDMAP = {}; for (var i = 0; i < ALL.length; i++) IDMAP[ALL[i].id] = ALL[i]; }
+    var seen = {}, cves = 0, nocve = 0;
+    BASKET.forEach(function (id) {
+      var r = IDMAP[id];
+      if (!r) return;
+      if (r.c) r.c.split(" ").forEach(function (c) { if (!seen[c]) { seen[c] = 1; cves++; } });
+      else nocve++;
+    });
+    return { cves: cves, nocve: nocve };
+  }
+  function statsText(s) {
+    return fmt(s.cves) + " CVE" + (s.cves === 1 ? "" : "s") +
+      (s.nocve ? " + " + fmt(s.nocve) + " record" + (s.nocve === 1 ? "" : "s") + " without a CVE ID" : "");
+  }
+  function levelOf(n) { return n <= 100 ? "L1" : n <= 2000 ? "L2" : "L3"; }
   function csvCell(v) {
     v = String(v == null ? "" : v);
     if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;                 // 防 CSV 公式注入（PoC 标题里可能就有 =cmd| 之类）
@@ -463,7 +484,10 @@
     BASKET.forEach(function (id) { want[id] = 1; });
     for (var i = 0; i < ALL.length; i++) if (want[ALL[i].id]) found[ALL[i].id] = ALL[i];
     var SHOW = 300;
-    $("bk-note").textContent = BASKET.length > INLINE ? "Over " + INLINE + " records: sent as an attached list (.csv)" : "";
+    var s = basketStats(), note = [];
+    if (s && (s.cves || s.nocve)) note.push(statsText(s) + (s.cves ? " · " + levelOf(s.cves) + " by CVE count" : ""));
+    if (BASKET.length > INLINE) note.push("over " + INLINE + " records, sent as an attached list (.csv)");
+    $("bk-note").innerHTML = esc(note.join(" · ")) + (note.length ? " · " : "") + '<a href="access.html#levels">Access levels</a>';
     $("bk-list").innerHTML = BASKET.slice(0, SHOW).map(function (id) {
       var r = found[id], sub = '<span class="mono">CS-' + esc(id) + "</span>";
       if (r) {

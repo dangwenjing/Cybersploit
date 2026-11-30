@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Access — CyberSploit</title>
+  <meta name="description" content="How to access the CyberSploit vulnerability PoC dataset: four access levels (L0–L3), typical response times, terms of use and how to cite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=202611302058">
+  <script>try { var t = localStorage.getItem("cs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <script>
+    // 语言：?lang=zh / ?lang=en 优先（回邮件时可直接发中文链接），其次上次的选择，再看浏览器语言
+    (function () {
+      var l = (location.search.match(/[?&]lang=(en|zh)\b/) || [])[1];
+      if (!l) { try { l = localStorage.getItem("cs-lang"); } catch (e) {} }
+      if (l !== "en" && l !== "zh") l = /^zh\b/i.test(navigator.language || "") ? "zh" : "en";
+      document.documentElement.dataset.lang = l;
+      if (l === "zh") document.documentElement.lang = "zh-CN";
+    })();
+  </script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">CS</span>CyberSploit</a>
+    <ul>
+      <li><a href="index.html#contributions">Contributions</a></li>
+      <li><a href="index.html#statistics">Statistics</a></li>
+      <li><a href="index.html#publications">Publications</a></li>
+      <li><a href="search.html">Search</a></li>
+      <li><a href="access.html" aria-current="page">Data access</a></li>
+    </ul>
+    <span class="spacer"></span>
+    <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>◐</button>
+    <a class="btn primary" href="#request">Request data</a>
+  </div>
+</nav>
+
+<main class="pol">
+  <!-- ============ HEADER ============ -->
+  <section class="pol-head">
+    <div class="wrap">
+      <div class="pol-top">
+        <p class="eyebrow"><span data-lang="en">Data access</span><span data-lang="zh">数据获取</span></p>
+        <div class="lang-sw" role="group" aria-label="Language / 语言">
+          <button type="button" data-set-lang="en">English</button><button type="button" data-set-lang="zh" lang="zh-CN">中文</button>
+        </div>
+      </div>
+      <div data-lang="en">
+        <h1>Access levels and terms of use</h1>
+        <p class="lead">Search and statistics are open to everyone. Full records are shared at four levels, so that requests of every size can be handled fairly and quickly. Please choose the smallest level that covers your work — smaller requests are reviewed faster.</p>
+        <p class="pol-note">The full dataset is not public. L0 is open to everyone, L1 and L2 are by email request, and L3 is arranged through collaboration. The larger the request, the less we can share directly — if you need PoC content at scale, we would be glad to work with you through L3. Please send requests to <a class="mono" data-mailto href="#"><span data-email></span></a>.</p>
+      </div>
+      <div data-lang="zh" lang="zh-CN">
+        <h1>数据获取与使用规则</h1>
+        <p class="lead">检索和统计数据对所有人开放。完整记录按规模分四级提供，便于公平、及时地处理不同规模的申请。请选择能满足研究需要的最低一级，规模越小，审核越快。</p>
+        <p class="pol-note">完整数据集不公开：L0对所有人开放，L1和L2通过邮件申请，L3通过合作提供。申请规模越大，我们能直接提供的内容越有限；如需大规模的PoC正文，欢迎通过L3与我们合作。申请请发送至<a class="mono" data-mailto href="#"><span data-email></span></a>。</p>
+      </div>
+      <nav class="pol-toc" aria-label="On this page">
+        <a href="#levels"><span data-lang="en">Access levels</span><span data-lang="zh">四个级别</span></a>
+        <a href="#rules"><span data-lang="en">How the level is decided</span><span data-lang="zh">补充规则</span></a>
+        <a href="#request"><span data-lang="en">How to request</span><span data-lang="zh">如何申请</span></a>
+        <a href="#terms"><span data-lang="en">Terms of use</span><span data-lang="zh">使用条款</span></a>
+        <a href="#cite"><span data-lang="en">How to cite</span><span data-lang="zh">引用</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ LEVELS ============ -->
+  <section id="levels">
+    <div class="wrap">
+      <div data-lang="en">
+        <h2>Four access levels</h2>
+        <div class="lvls">
+          <article class="card lvl">
+            <div class="lvl-h"><span class="lvl-b">L0</span><h3>Open</h3><span class="lvl-t">No request needed</span></div>
+            <dl>
+              <dt>What you get</dt><dd>Statistics and findings published on this site and in our papers, and search on this website (metadata only).</dd>
+              <dt>Who it is for</dt><dd>Everyone.</dd>
+              <dt>How to get it</dt><dd>Use it directly.</dd>
+              <dt>What we ask in return</dt><dd>When you use it in a paper, report or product, please credit CyberSploit and cite both the paper and the dataset (<a href="#cite">see below</a>).</dd>
+            </dl>
+          </article>
+          <article class="card lvl">
+            <div class="lvl-h"><span class="lvl-b">L1</span><h3>Small</h3><span class="lvl-t">Reply in about 5 working days</span></div>
+            <dl>
+              <dt>What you get</dt><dd>Up to 100 CVEs that you name, with full content: metadata, CVE–PoC links, source links, the 8 key aspects, and PoC content.</dd>
+              <dt>Who it is for</dt><dd>Universities and research institutes; industry research labs whose work is for publication; teaching and competitions.</dd>
+              <dt>How to get it</dt><dd>Email us your purpose and CVE list, with a sentence saying that you accept the <a href="#terms">terms of use</a>.</dd>
+              <dt>What we ask in return</dt><dd>Keep the data within the people listed in your request (please don't publish or pass it on); cite both the paper and the dataset, and send us the link when your work is published; renew or delete the data after 12 months.</dd>
+            </dl>
+          </article>
+          <article class="card lvl">
+            <div class="lvl-h"><span class="lvl-b">L2</span><h3>Medium</h3><span class="lvl-t">Reply in about 10 working days</span></div>
+            <dl>
+              <dt>What you get</dt><dd>101–2,000 CVEs, or one topic (a language, a CWE type, a year, or a product): metadata, links, source links and the 8 key aspects. PoC content is included when your request explains why you need it.</dd>
+              <dt>Who it is for</dt><dd>Same as L1.</dd>
+              <dt>How to get it</dt><dd>Everything for L1, plus an <a href="#letter">application letter</a> on your institution's letterhead signed by your advisor or PI (no official seal needed), and a signed data use agreement (we will send you the template). Please send scans of both together.</dd>
+              <dt>What we ask in return</dt><dd>Same as L1. Please also check with us before releasing any dataset, benchmark or model weights built on this data.</dd>
+            </dl>
+          </article>
+          <article class="card lvl accent">
+            <div class="lvl-h"><span class="lvl-b">L3</span><h3>Large-scale &amp; collaboration</h3><span class="lvl-t">Reply in about 5 working days to arrange a meeting</span></div>
+            <dl>
+              <dt>What you get</dt><dd>More than 2,000 CVEs, several topics, the full dataset, or regular updates.</dd>
+              <dt>Who it is for</dt><dd>Academic teams that need data at this scale (academic collaboration), and all commercial use at any scale (commercial agreement).</dd>
+              <dt>How to get it</dt><dd>Arranged through collaboration rather than a standard request. Email us to set up a short meeting; we share the data once an agreement is in place — joint research with co-authorship for academic work, or a commercial agreement.</dd>
+              <dt>What we ask in return</dt><dd>As set out in the agreement; please cite as below.</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="pol-fine">Response times are typical estimates, counted in working days from when we receive a complete request. They may be a little longer around holidays and major deadlines.</p>
+      </div>
+
+      <div data-lang="zh" lang="zh-CN">
+        <h2>四个级别</h2>
+        <div class="lvls">
+          <article class="card lvl">
+            <div class="lvl-h"><span class="lvl-b">L0</span><h3>公开</h3><span class="lvl-t">无需申请</span></div>
+            <dl>
+              <dt>内容和规模</dt><dd>网站和论文中公布的统计数据与结论，以及本网站检索（仅元数据）。</dd>
+              <dt>适用对象</dt><dd>任何人。</dd>
+              <dt>怎么获取</dt><dd>直接使用。</dd>
+              <dt>使用时请注意</dt><dd>在论文、报告或产品中使用时，请注明来自CyberSploit，并同时引用<a href="#cite">下方</a>的论文和数据集。</dd>
+            </dl>
+          </article>
+          <article class="card lvl">
+            <div class="lvl-h"><span class="lvl-b">L1</span><h3>少量</h3><span class="lvl-t">通常5个工作日内回复</span></div>
+            <dl>
+              <dt>内容和规模</dt><dd>不超过100个指定CVE的全部内容：元数据、CVE↔PoC关联、来源链接、8个关键方面、PoC正文。</dd>
+              <dt>适用对象</dt><dd>高校和研究机构；以发表论文为目的的企业研究院；教学和竞赛。</dd>
+              <dt>怎么获取</dt><dd>发邮件写明用途和CVE列表，并声明接受下方的<a href="#terms">使用条款</a>。</dd>
+              <dt>使用时请注意</dt><dd>数据仅限申请中登记的人员使用，请勿公开或转交；论文中请同时引用下方的论文和数据集，发表后把链接发给我们；12个月后续期或删除。</dd>
+            </dl>
+          </article>
+          <article class="card lvl">
+            <div class="lvl-h"><span class="lvl-b">L2</span><h3>中等</h3><span class="lvl-t">通常10个工作日内回复</span></div>
+            <dl>
+              <dt>内容和规模</dt><dd>101–2,000个CVE，或一个主题（一种语言、一类CWE、一个年份或一个产品）的元数据、关联、来源链接和8个关键方面；如需PoC正文，请在申请中说明理由。</dd>
+              <dt>适用对象</dt><dd>同L1。</dd>
+              <dt>怎么获取</dt><dd>在L1的基础上，另附一份单位抬头纸的<a href="#letter-zh">申请函</a>，由导师或PI签字（不需要公章），以及签好的数据使用协议（模板可向我们索取），两份扫描件一起发来。</dd>
+              <dt>使用时请注意</dt><dd>同L1；另外，发布基于本数据构建的数据集、基准或模型权重前，请先与我们确认。</dd>
+            </dl>
+          </article>
+          <article class="card lvl accent">
+            <div class="lvl-h"><span class="lvl-b">L3</span><h3>大规模与合作</h3><span class="lvl-t">通常5个工作日内回复，约时间洽谈</span></div>
+            <dl>
+              <dt>内容和规模</dt><dd>超过2,000个CVE、多个主题、全量数据，或需要持续更新。</dd>
+              <dt>适用对象</dt><dd>需要大规模数据的学术团队（学术合作）；所有商业用途，不论规模（商业合作）。</dd>
+              <dt>怎么获取</dt><dd>通过合作提供，不走普通申请。请发邮件约时间洽谈，签订协议后提供数据：学术需求可开展联合研究、共同署名，商业需求签订商业协议。</dd>
+              <dt>使用时请注意</dt><dd>按协议执行；引用要求同下。</dd>
+            </dl>
+          </article>
+        </div>
+        <p class="pol-fine">处理时间是通常情况下的估计，按工作日计算，从收到完整申请起算；节假日和重要截稿期前后可能稍长。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXTRA RULES ============ -->
+  <section id="rules">
+    <div class="wrap">
+      <div data-lang="en">
+        <h2>How the level is decided</h2>
+        <ol class="pol-list">
+          <li><b>The higher level applies.</b> When size and content depth point to different levels, we use the higher one. A topic with more than 2,000 CVEs (for example, every vulnerability in one large product) falls under L3.</li>
+          <li><b>Requests add up.</b> Requests from the same person or team within 12 months are counted together.</li>
+          <li><b>Commercial use is L3 at any scale</b> — including internal product security, security products and services, threat intelligence, and training commercial models.</li>
+          <li><b>Your own products are free</b> (this takes precedence over rule 3). Software vendors and open-source maintainers can get PoCs for their own products free of charge and with no size limit, even for internal product security. Please write from your company or project email and tell us your role in the product. The same applies to CERTs, CNAs and national vulnerability databases.</li>
+          <li><b>Sensitive vulnerabilities are reviewed separately.</b> For vulnerabilities disclosed less than 90 days ago, without an official patch, or affecting critical infrastructure, we set the PoC content aside and ask for a short reason. The rest of your request is not held up.</li>
+          <li><b>Independent researchers.</b> Without an institutional email, L0 is open to you. If you can share your identity and security track record (CVE credits, a vulnerability-platform profile), you can request L1 without PoC content.</li>
+          <li><b>Paper and artifact review.</b> When reviewers need to check a paper that uses CyberSploit, the paper's authors can contact us. We provide anonymous, time-limited access to only the data used in that paper, which expires when the review ends.</li>
+          <li><b>Teaching and competitions.</b> The course or competition organizer applies and takes responsibility. Data given to students or participants is limited to what the tasks need, should not be passed on after the event, and task data should not be made public. This is the only exception to the no-sharing term.</li>
+          <li><b>When we may not be able to approve.</b> If the purpose is unclear, the conditions above are not met, or there is a risk of misuse, we may ask for more details or be unable to approve the request. Access to our tools' code (such as RESYNC) is handled separately from the data — please ask us by email.</li>
+        </ol>
+      </div>
+      <div data-lang="zh" lang="zh-CN">
+        <h2>补充规则</h2>
+        <ol class="pol-list">
+          <li><b>取较高的一级：</b>规模和内容深度落在不同级别时，按较高的一级处理。一个主题如果超过2,000个CVE（例如某个大型产品的全部漏洞），按L3处理。</li>
+          <li><b>累计计算：</b>同一人或同一团队12个月内的申请合并计算规模。</li>
+          <li><b>商业用途按L3处理，不论规模：</b>包括企业内部产品安全、安全产品和服务、威胁情报、商业模型训练。</li>
+          <li><b>自家产品免费（优先于第3条）：</b>软件厂商和开源维护者获取与自己产品相关的PoC，不限数量、免费，即使用于内部产品安全。请用公司或项目邮箱申请，并说明你在该产品中的角色。CERT、CNA、国家漏洞库等公共机构同此。</li>
+          <li><b>敏感漏洞单独处理：</b>披露不足90天、尚无官方补丁或涉及关键基础设施的漏洞，其PoC正文会从申请中单独列出，需要补充说明理由，不影响其余部分的处理。</li>
+          <li><b>个人申请：</b>没有机构邮箱的可以使用L0；能提供身份和安全记录（CVE致谢、漏洞平台主页）的可申请L1，但不含PoC正文。</li>
+          <li><b>论文评审和制品评审：</b>评审使用了CyberSploit的论文时，请论文作者联系我们。我们提供匿名的限时访问，只包含该论文用到的数据，评审结束后失效。</li>
+          <li><b>教学和竞赛：</b>由课程或竞赛的组织方申请并负责。发给学生或选手的数据限于题目需要的部分，活动结束后请勿继续分发，题目数据请勿公开。这是“不得转交”条款的唯一例外。</li>
+          <li><b>无法批准的情况：</b>对于用途不清楚、不符合上述条件或存在滥用风险的申请，我们可能请你补充说明，或无法批准。工具代码（如RESYNC）是否开放与数据分开处理，请另行来信。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO REQUEST ============ -->
+  <section id="request">
+    <div class="wrap">
+      <div data-lang="en">
+        <h2>How to request</h2>
+        <div class="pol-2">
+          <div class="card">
+            <h3>Please include in your email</h3>
+            <ul class="pol-list">
+              <li>Your name, institution and position (please write from your institutional email)</li>
+              <li>Your advisor's or PI's name and email (for students)</li>
+              <li>Your research project and how you will use the data (2–3 sentences)</li>
+              <li>Your scope: a CVE list, or a topic (language, CWE, year, product), and roughly how many CVEs</li>
+              <li>What you need: metadata, CVE–PoC links, the 8 key aspects, and/or PoC content</li>
+              <li>The people who will use the data</li>
+              <li>Whether it is for a company product, service or commercial model</li>
+              <li>A sentence saying that you accept the <a href="#terms">terms of use</a></li>
+            </ul>
+            <p class="pol-fine">The buttons below open an email with these fields already filled in. Records added to the request list on the <a href="search.html">search page</a> can be sent the same way.</p>
+          </div>
+          <div class="card" id="letter">
+            <h3>The L2 application letter should include</h3>
+            <p class="pol-sub">On your university, department or institution letterhead, signed by your advisor or PI.</p>
+            <ul class="pol-list">
+              <li>Your name and position, and the name of your advisor or PI</li>
+              <li>The project title and how the data will be used</li>
+              <li>The scope you request and roughly how many CVEs</li>
+              <li>The people who will use the data</li>
+              <li>A statement that the institution confirms the request is accurate and will ensure the data is used under the CyberSploit terms and not passed on</li>
+              <li>The signature of your advisor or PI, and the date</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div data-lang="zh" lang="zh-CN">
+        <h2>如何申请</h2>
+        <div class="pol-2">
+          <div class="card">
+            <h3>申请邮件请包含</h3>
+            <ul class="pol-list">
+              <li>姓名、机构、职位（请从机构邮箱发出）</li>
+              <li>导师或PI的姓名和邮箱（学生填写）</li>
+              <li>研究项目和数据用途（2–3句）</li>
+              <li>范围：CVE列表，或主题（语言、CWE、年份、产品），以及大约多少个CVE</li>
+              <li>需要哪些内容：元数据、CVE↔PoC关联、8个关键方面、PoC正文</li>
+              <li>会使用数据的人员名单</li>
+              <li>是否用于企业产品、服务或商业模型</li>
+              <li>一句同意下方<a href="#terms">使用条款</a>的声明</li>
+            </ul>
+            <p class="pol-fine">点下方按钮会打开一封已列好这些项目的邮件（邮件模板为英文，可用中文填写）。在<a href="search.html">检索页</a>加入申请清单的记录，也可以用同样的方式发送。</p>
+          </div>
+          <div class="card" id="letter-zh">
+            <h3>L2申请函须包含</h3>
+            <p class="pol-sub">使用学校、院系或单位抬头纸，由导师或PI签字。</p>
+            <ul class="pol-list">
+              <li>申请人姓名、职务，以及导师或PI姓名</li>
+              <li>研究项目名称和数据用途</li>
+              <li>申请的数据范围和大致CVE数量</li>
+              <li>使用数据的人员名单</li>
+              <li>一句承诺：本单位确认申请情况属实，并监督申请人按CyberSploit使用条款使用数据、不对外转交</li>
+              <li>导师或PI的签字和日期</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pol-cta card accent">
+        <div>
+          <div class="mailbox" data-email></div>
+          <p class="pol-fine" style="margin:0"><span data-lang="en">L1 and L2 requests use the same email; L3 starts with a short meeting.</span><span data-lang="zh">L1和L2用同一封申请邮件；L3请先约时间洽谈。</span></p>
+        </div>
+        <div class="pol-cta-a">
+          <a class="btn primary" data-mailto href="#"><span data-lang="en">Email an L1 / L2 request</span><span data-lang="zh">发送L1 / L2申请</span></a>
+          <a class="btn" data-mailto-l3 href="#"><span data-lang="en">Discuss L3 collaboration</span><span data-lang="zh">洽谈L3合作</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TERMS ============ -->
+  <section id="terms">
+    <div class="wrap">
+      <div data-lang="en">
+        <h2>Terms of use</h2>
+        <p class="pol-sub">These apply to L1 and L2. L3 is covered by its own agreement.</p>
+        <ol class="pol-list">
+          <li>Please use the data only for the research described in your request, and only for research and defensive purposes. If your purpose or scope changes, just send us a new request.</li>
+          <li>Please don't publish or pass on the data; only the people listed in your request may use it (for teaching and competitions, see rule 8 above). You are welcome to show up to 10 examples in a paper, and to publish the list of CVE IDs you used so that others can reproduce your work.</li>
+          <li>Please check with us before releasing any dataset, benchmark or model weights built on this data.</li>
+          <li>Please cite both the paper and the dataset, and name CyberSploit, in any paper, report or open-source project that uses the data — and send us the link once it is published.</li>
+          <li>Access lasts 12 months and can be renewed. If you don't renew, please delete the data. Students, please delete your own copies when you graduate.</li>
+          <li>Each copy of the data carries a unique identifier. If the terms are not followed, we may end access and contact your institution.</li>
+          <li>The original PoCs belong to their authors and source platforms. We provide curated, linked and enhanced data; please also follow the terms of the original platforms.</li>
+        </ol>
+        <p class="pol-fine">About the data: everything is collected from publicly accessible pages, official data feeds and public web archives, at conservative request rates — no CAPTCHA solving, authentication bypass or non-public content.</p>
+      </div>
+      <div data-lang="zh" lang="zh-CN">
+        <h2>使用条款</h2>
+        <p class="pol-sub">适用于L1和L2；L3另签协议。</p>
+        <ol class="pol-list">
+          <li>数据只用于申请中写明的研究，且只用于研究和防御用途。用途或范围有变化时，请重新申请。</li>
+          <li>请勿公开或转交数据，只有名单中登记的人员可以使用（教学和竞赛见补充规则第8条）。论文中可以展示不超过10条示例，也可以公开所用的CVE编号列表，便于他人复现。</li>
+          <li>发布基于本数据构建的数据集、基准或模型权重前，请先与我们确认。</li>
+          <li>使用数据的论文、报告和开源项目，请同时引用下方的论文和数据集并注明CyberSploit，发表后请把链接发给我们。</li>
+          <li>授权有效期12个月，可续期；不续期请删除数据。学生毕业时请删除个人副本。</li>
+          <li>每份数据都带有唯一标识。如未遵守条款，我们可能终止访问，并联系申请人所在机构。</li>
+          <li>PoC原文的权利归原作者和原平台所有。我们提供的是整理、关联和增强后的数据，使用时请同时遵守原平台的条款。</li>
+        </ol>
+        <p class="pol-fine">关于数据来源：所有数据都来自公开可访问的页面、官方数据源和公开网页存档，采集频率保守；不破解验证码、不绕过登录、不收录非公开内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CITE ============ -->
+  <section id="cite">
+    <div class="wrap">
+      <h2><span data-lang="en">How to cite</span><span data-lang="zh">引用</span></h2>
+      <p class="pol-sub"><span data-lang="en">Please cite both the paper and the dataset.</span><span data-lang="zh">请同时引用论文和数据集。</span></p>
+      <div class="bib">
+        <div class="bib-h"><span><span data-lang="en">Paper</span><span data-lang="zh">论文</span></span><button type="button" class="btn sm" data-copy="bib-paper">Copy</button></div>
+        <pre id="bib-paper">@article{dang2026synchronizing,
+  title   = {Synchronizing Key Aspects: Enhancing Vulnerability PoC Reports From Multiple Sources},
+  author  = {Dang, Wenjing and Zhang, Lyuye and Wang, Lingxiao and Li, Kaixuan and Zhao, Mengyao and Li, Xiaohong and Chen, Sen},
+  journal = {IEEE Transactions on Information Forensics and Security},
+  pages   = {9440--9455},
+  year    = {2026},
+  doi     = {10.1109/TIFS.2026.3744620}
+}</pre>
+      </div>
+      <div class="bib">
+        <div class="bib-h"><span><span data-lang="en">Dataset (please cite together with the paper)</span><span data-lang="zh">数据集（请与论文一并引用）</span></span><button type="button" class="btn sm" data-copy="bib-data">Copy</button></div>
+        <pre id="bib-data">@misc{cybersploit2026dataset,
+  title        = {CyberSploit: A Large-Scale Multi-Source Dataset of Vulnerability Proof-of-Concepts},
+  author       = {Dang, Wenjing and Zhang, Lyuye and Wang, Lingxiao and Li, Kaixuan and Zhao, Mengyao and Li, Xiaohong and Chen, Sen},
+  year         = {2026},
+  note         = {Version 2026.11},
+  howpublished = {\url{https://dangwenjing.github.io/Cybersploit/}}
+}</pre>
+      </div>
+      <div class="pol-other">
+        <h3><span data-lang="en">Corrections and removal</span><span data-lang="zh">其他</span></h3>
+        <p data-lang="en">If you wrote a PoC in our dataset and would like it removed or your name corrected, please email us — we will handle it within 7 working days. We also welcome error reports and new PoCs, and we thank contributors in our release notes.</p>
+        <p data-lang="zh" lang="zh-CN">PoC作者如需下架自己的PoC或更正署名，请发邮件给我们，我们会在7个工作日内处理。也欢迎报告数据错误和提交新的PoC，我们会在更新说明中致谢。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© CyberSploit. For research and defensive use.</div>
+    <div><a href="index.html">Home</a> · <a href="search.html">Search</a> · <a href="#cite">Cite</a></div>
+  </div>
+</footer>
+
+<script src="assets/config.js?v=202611302058"></script>
+<script src="assets/common.js?v=202611302058"></script>
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(l, save) {
+      root.dataset.lang = l;
+      root.lang = l === "zh" ? "zh-CN" : "en";
+      document.title = l === "zh" ? "数据获取与使用规则 — CyberSploit" : "Data Access — CyberSploit";
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setLang === l)); });
+      if (save) { try { localStorage.setItem("cs-lang", l); } catch (e) {} }
+    }
+    setLang(root.dataset.lang || "en", false);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.dataset.setLang, true); });
+    });
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = document.getElementById(b.dataset.copy).textContent;
+        CS.copy(text, function (ok) {
+          b.textContent = ok ? "Copied" : "Copy failed";
+          setTimeout(function () { b.textContent = "Copy"; }, 1800);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

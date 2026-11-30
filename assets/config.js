@@ -3,6 +3,9 @@ window.CS_CONFIG = {
   // 申请数据的邮箱
   contactEmail: "dangwenjing@tju.edu.cn",
 
+  // 网站正式地址（申请邮件模板里引用使用条款时用）
+  siteUrl: "https://dangwenjing.github.io/Cybersploit/",
+
   // 作者主页（ORCID）
   orcid: "https://orcid.org/0009-0006-2169-8024",
 

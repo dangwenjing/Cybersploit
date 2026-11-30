@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202611270044">
+  <link rel="stylesheet" href="assets/style.css?v=202611302058">
   <script>try { var t = localStorage.getItem("cs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -334,28 +334,42 @@
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Data access</p>
-        <h2>Explore freely. Request full records for research.</h2>
-        <p class="lead">Search and basic metadata are open. Full records — PoC code, trigger steps, verification oracles and attachments — are shared with researchers on request.</p>
+        <h2>Explore freely. Request full records at the level you need.</h2>
+        <p class="lead">Search and statistics are open to everyone. Full records — PoC content, trigger steps, verification oracles and attachments — are shared at four levels by scale, so every request can be handled fairly and quickly.</p>
       </div>
-      <div class="access">
-        <div class="card">
-          <h3>What is public</h3>
-          <ul>
-            <li>Key-aspect search over the dataset</li>
-            <li>Basic metadata: CVE, title, author, publish time, origin</li>
-            <li>Which key aspects are available for each report</li>
-          </ul>
-          <h3 style="margin-top:22px">Responsible use</h3>
-          <ul>
-            <li>Data is collected only from publicly accessible pages, official data feeds and public web archives, at conservative request rates. No CAPTCHA solving, authentication bypass or non-public content.</li>
-            <li>Full records are provided for research and defensive purposes only, and may not be redistributed.</li>
-            <li>Content remains subject to the terms of its original platform. To request removal of a record, contact us.</li>
-          </ul>
+      <div class="acc-lvls">
+        <div class="card acc-lvl">
+          <span class="lvl-b">L0</span><h3>Open</h3>
+          <p>Statistics, findings, and search on this site (metadata only).</p>
+          <p class="acc-who">Everyone</p><span class="acc-sp"></span>
+          <span class="lvl-t">No request needed</span>
         </div>
-        <div class="card accent">
-          <h3>Request access</h3>
-          <p style="color:var(--text-2);font-size:14px;margin:8px 0 0">Email us with your name, affiliation and intended use. Please include the CVE IDs or scope you are interested in.</p>
+        <div class="card acc-lvl">
+          <span class="lvl-b">L1</span><h3>Small</h3>
+          <p>Up to 100 CVEs you name, with full content including PoCs.</p>
+          <p class="acc-who">Universities, research institutes, publishing industry labs, teaching</p><span class="acc-sp"></span>
+          <span class="lvl-t">About 5 working days</span>
+        </div>
+        <div class="card acc-lvl">
+          <span class="lvl-b">L2</span><h3>Medium</h3>
+          <p>101–2,000 CVEs, or one topic (a language, CWE type, year or product).</p>
+          <p class="acc-who">As L1, plus a signed letter and data use agreement</p><span class="acc-sp"></span>
+          <span class="lvl-t">About 10 working days</span>
+        </div>
+        <div class="card acc-lvl accent">
+          <span class="lvl-b">L3</span><h3>Large-scale &amp; collaboration</h3>
+          <p>More than 2,000 CVEs, the full dataset, or regular updates.</p>
+          <p class="acc-who">Academic collaboration or a commercial agreement</p><span class="acc-sp"></span>
+          <span class="lvl-t">Meeting arranged in about 5 working days</span>
+        </div>
+      </div>
+      <div class="pol-cta card accent">
+        <div>
           <div class="mailbox" data-email></div>
+          <p class="pol-fine" style="margin:0">Please read the <a href="access.html">access levels and terms of use</a> before requesting. <a href="access.html?lang=zh" lang="zh-CN" style="white-space:nowrap">中文版</a></p>
+        </div>
+        <div class="pol-cta-a">
+          <a class="btn" href="access.html">Access policy &amp; terms</a>
           <a class="btn primary" data-mailto href="#">Email a request</a>
         </div>
       </div>
@@ -366,14 +380,14 @@
 <footer>
   <div class="wrap">
     <div>© CyberSploit. For research and defensive use.</div>
-    <div><a href="#publications">Cite</a> · <a href="#access">Contact</a> · <a href="search.html">Search</a></div>
+    <div><a href="access.html#cite">Cite</a> · <a href="access.html">Data access</a> · <a href="#access">Contact</a> · <a href="search.html">Search</a></div>
   </div>
 </footer>
 
-<script src="assets/config.js?v=202611270044"></script>
-<script src="assets/common.js?v=202611270044"></script>
-<script src="assets/charts.js?v=202611270044"></script>
-<script src="data/stats.js?v=202611270044"></script>
+<script src="assets/config.js?v=202611302058"></script>
+<script src="assets/common.js?v=202611302058"></script>
+<script src="assets/charts.js?v=202611302058"></script>
+<script src="data/stats.js?v=202611302058"></script>
 <script>
   // 首屏数字随导出的数据版本自动更新
   (function () {

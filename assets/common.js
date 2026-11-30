@@ -10,6 +10,29 @@ window.CS = {
     return "mailto:" + e + "?subject=" + encodeURIComponent(subject || "CyberSploit data request") +
       (body ? "&body=" + encodeURIComponent(body) : "");
   },
+  // Fields every L1/L2 request should answer (mirrors "What to include in your request" on access.html)
+  requestFields: function (withScope) {
+    var site = (window.CS_CONFIG || {}).siteUrl || "";
+    return "Access level (L1 / L2):\nName:\nInstitution:\nPosition:\nAdvisor / PI name and email (students):\n" +
+      "Research project and how the data will be used (2–3 sentences):\n" +
+      (withScope === false ? "" : "Scope (a CVE list, or one topic: language / CWE / year / product) and about how many CVEs:\n") +
+      "Content needed (metadata / CVE–PoC links / 8 key aspects / PoC content):\nPeople who will use the data:\n" +
+      "For a company product, service or commercial model? (yes / no):\n\n" +
+      "I have read and accept the CyberSploit terms of use: " + site + "access.html#terms";
+  },
+  copy: function (text, done) {
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = text; t.setAttribute("readonly", "");
+      t.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+      var r = false;
+      try { r = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(t); done(r);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
+  },
 };
 
 (function () {
@@ -26,8 +49,14 @@ window.CS = {
   var email = (window.CS_CONFIG || {}).contactEmail || "";
   document.querySelectorAll("[data-email]").forEach(function (el) { el.textContent = email; });
   document.querySelectorAll("[data-mailto]").forEach(function (el) {
-    el.href = CS.mailto("CyberSploit data request",
-      "Name:\nAffiliation:\nIntended use:\nCVE IDs / scope of interest:\n\nI agree to use the data for research and defensive purposes only and not to redistribute it.");
+    el.href = CS.mailto("CyberSploit data request", CS.requestFields());
+  });
+  // L3: large-scale data through academic collaboration or a commercial agreement
+  document.querySelectorAll("[data-mailto-l3]").forEach(function (el) {
+    el.href = CS.mailto("CyberSploit L3: collaboration request",
+      "Name:\nInstitution and position:\nAcademic collaboration or commercial use:\n" +
+      "Data needed (scope, about how many CVEs, one-off or regular updates):\nProject and intended use:\n" +
+      "A few times that work for a short online meeting (with time zone):\n");
   });
 })();
 
